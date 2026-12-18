@@ -1,0 +1,6 @@
+PP-OCRv5 mobile detection and mobile/server recognition models
+Source: PaddleOCR, ONNX packaging by RapidOCR
+License: Apache-2.0
+https://github.com/PaddlePaddle/PaddleOCR
+https://github.com/RapidAI/RapidOCR
+Models are distributed unchanged.

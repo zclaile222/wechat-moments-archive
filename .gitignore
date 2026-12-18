@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+output/
+moments-export/
+*.xlsx
+*.sqlite*
+.DS_Store

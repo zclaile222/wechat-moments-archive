@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src '__SCRIPT_HASH__'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>今日简报 · 拾录</title>
+<style>
+:root{--bg:#f6f6f1;--ink:#162b2c;--muted:#576965;--teal:#086655;--faint:#e5eeea;--line:#dfe3dc;--warm:#aa5328;--paper:#fff;--num:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}button,a{transition:background-color .16s,color .16s}
+button{border:0;background:none;text-align:left;padding:0}button:hover,a:hover{color:var(--teal)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}
+.wrap{width:min(1180px,93%);margin:auto}.row,.bar,.actions,.logo,.switch,.filter{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:20px}.mast{background:#fff;border-bottom:1px solid var(--line)}
+.mast .wrap{height:72px}.logo{gap:11px;font-size:21px;font-weight:800;letter-spacing:.08em}
+.logo span{font-size:13px;font-weight:500;color:var(--muted);border-left:1px solid var(--line);padding-left:15px;margin-left:3px}
+.actions{gap:12px}.button{border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:8px 15px;font-size:14px}
+.button:hover{background:var(--faint);text-decoration:none}.primary{display:flex;align-items:center;gap:9px;color:white;background:var(--teal);border-color:var(--teal);font-weight:600}.primary:hover{color:white;background:#064b41}
+.title{margin:27px 0 18px}.title h1{font-size:34px;letter-spacing:.02em;line-height:1.35}.title .date{color:var(--muted);font:15px var(--num);margin-left:18px}
+.eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.03em}
+.small{font-size:13px;color:var(--muted)}.right{text-align:right}.sample{display:inline-block;color:#9d4817;background:#fff2d9;padding:3px 10px;border-radius:6px;font-size:13px;margin-left:9px;letter-spacing:0}
+.note{background:var(--faint);border-left:3px solid var(--teal);padding:10px 16px;font-size:13px;color:#315f55;margin:12px 0 20px}
+.note strong{margin-right:10px}.warn{background:#fff0dc;color:#853911;border-color:#bd6227}
+.note details{margin-top:5px}.note p{overflow-wrap:anywhere}
+.overview{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:stretch}
+.primarybox{background:#103f3c;border-radius:14px;padding:23px 28px;position:relative;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.primarybox .small{color:#bdd6ce}.primarybox h2{font-size:15px;font-weight:500;color:#c1e3d4}
+.primarybox p{font-size:19px;font-weight:600;line-height:1.7;letter-spacing:.01em;margin:10px 0 20px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0 0;border-top:1px solid #ffffff36}
+.metrics div+div{border-left:1px solid #ffffff35;padding-left:23px}
+.metrics b{font:600 34px/1.3 var(--num);display:block;color:white}
+.breakdown{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px 23px}
+.breakdown h2,.section h2{font-size:18px;letter-spacing:.02em}
+#bars{margin-top:10px}.category{display:grid;grid-template-columns:104px 1fr 28px;align-items:center;gap:12px;min-height:30px;width:100%;font-size:13px}
+.category span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.category b{font:600 14px var(--num);text-align:right}
+.rail{height:7px;border-radius:5px;background:#edf0eb;overflow:hidden}.rail i{display:block;background:#438478;height:100%;border-radius:5px}
+.category:first-child .rail i{background:#0b6656}.category:hover .rail i{background:#d0894e}
+.section{margin-top:28px}.section h2 span{font-size:13px;font-weight:400;color:var(--muted);padding-left:12px}
+.filter{gap:10px;flex-wrap:wrap}.filter input,.filter select{border-radius:7px;background:#fff;border:1px solid #cdd6cf;padding:8px 12px;font-size:14px;max-width:100%;min-width:0}
+.filter input{width:240px}.filter select{max-width:185px}
+.switch{gap:26px;margin-top:15px;flex-wrap:wrap}.switch button{padding:7px 0;border-bottom:3px solid transparent;font-size:14px;color:var(--muted)}
+.switch .selected{font-weight:700;color:var(--teal);border-color:var(--teal)}
+#list{background:#fff;border:1px solid var(--line);border-radius:0 12px 12px 12px;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(105px,1.15fr) minmax(90px,1fr) minmax(225px,4.15fr) minmax(100px,1.25fr) 70px;gap:20px;padding:17px 22px;align-items:center}
+.grid>*{min-width:0;overflow-wrap:anywhere}
+.cols{color:var(--muted);background:#edf0ea;font-size:13px;padding-top:10px;padding-bottom:10px}
+.entry{width:100%;border-top:1px solid #e7ebe6}.entry:first-child{border:0}.entry:hover{background:#f3f8f4}
+.entry b{font-size:14px;display:block}.entry small{display:block;font-size:12px;color:var(--muted)}
+.entry .excerpt{line-height:1.65}.entry .tag{display:inline-block;color:#17634f;font-size:13px;background:#e8f3ed;border-radius:5px;padding:3px 8px}
+.entry .other{background:#eef0ef;color:#52605d}.entry .change{color:#a14e1d;font-weight:600}
+.more{color:var(--teal);font-size:13px;text-align:right;font-weight:600}
+.empty{color:var(--muted);padding:32px;text-align:center}
+#none{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.pager{padding-top:14px;justify-content:flex-end;gap:14px;color:var(--muted);font-size:13px}
+.pager button:disabled{opacity:.4;cursor:default}.pager button{padding:4px 11px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:17px 0 36px;color:var(--muted);font-size:13px}
+details summary{font-weight:600}details p{margin-top:4px}
+dialog{max-height:93vh;width:min(650px,94%);margin:auto;border:0;color:var(--ink);border-radius:14px;padding:0;box-shadow:0 18px 75px #12342c30}
+dialog::backdrop{background:#062e2b70}dialog .bar{padding:17px 25px;background:#f1f5f0;position:sticky;top:0}
+dialog h2{font-size:18px}#data{padding:0 24px 20px}#data section{padding:14px 0;border-bottom:1px solid var(--line)}
+#data h3{font-size:13px;color:var(--teal);margin-bottom:5px}#data p{white-space:pre-wrap;overflow-wrap:anywhere}
+#data img{max-width:100%;display:block;margin-top:12px;max-height:52vh;object-fit:contain}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #e4a86d;outline-offset:2px}
+@media(max-width:850px){.overview{grid-template-columns:1fr}.section>.bar,.title{flex-wrap:wrap;gap:10px}.title .right{text-align:left}.category{grid-template-columns:106px 1fr 25px}.grid{gap:12px;padding:14px;grid-template-columns:1.3fr 1fr 3fr 1fr}.grid>:last-child{display:none}.mast .wrap{height:64px}.logo span{display:none}}
+@media(max-width:620px){.wrap{width:92%}.actions{gap:6px}.logo{gap:6px;font-size:18px}.actions .button{padding:7px 9px;font-size:13px}.title{margin-top:19px}.title h1{font-size:27px}.title .date{font-size:13px;margin-left:10px}.sample{font-size:12px}.filter{width:100%;flex-wrap:nowrap}.filter input{flex:1}.filter select{max-width:42%}.section{margin-top:20px}.section h2{width:100%}.switch{gap:16px}.primarybox{padding:19px 16px}.primarybox p{font-size:17px}.metrics div+div{padding-left:12px}.metrics b{font-size:29px}.metrics .small{font-size:12px}.overview{gap:12px}.breakdown{padding:16px}.cols{display:none}.entry{grid-template-columns:1fr auto;gap:6px 10px}.entry .excerpt{grid-row:2;grid-column:1/-1}.entry>:nth-child(4){grid-row:3;grid-column:1/-1}.entry small{display:inline;margin-left:5px}.entry b{display:inline}.entry>:nth-child(2){text-align:right}.note{margin-bottom:12px}.pager{gap:8px}}
+@media print{body{background:#fff}.wrap{width:100%}.actions,.filter,.pager,.switch,.more,dialog{display:none!important}.primarybox{background:white;color:var(--ink);border:1px solid var(--line)}.primarybox *{color:var(--ink)!important}.grid{page-break-inside:avoid}.title{margin:10px 0}.entry{font-size:12px}.note{padding:7px}.metrics b{font-size:23px}}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:#dde4dc;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:15px}
+.focus button{padding:15px 20px;background:white;display:block;height:100%}
+.focus button:hover{background:#f2f8f5}.focus h3{color:var(--teal);font-size:13px;overflow-wrap:anywhere;margin-bottom:5px}
+.focus p{font-size:14px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@media(max-width:620px){.focus{grid-template-columns:1fr}.focus button{padding:12px 15px}.title .small{font-size:12px}}
+</style></head>
+<body>
+<div class="mast"><div class="wrap bar"><div class="logo">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#086655"/><path d="M8 9h16M8 15h11M8 21h7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="23" cy="21" r="3" fill="#F6BF7C"/></svg>
+拾录<span>本地资料库</span></div>
+<div class="actions"><button class="button" id="reload">重新载入</button><a class="button primary" id="excel">
+<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Excel 明细</a></div></div></div>
+<main class="wrap">
+<div class="title bar"><div class="row"><h1>今日简报</h1><span class="date" id="date"></span><span class="sample" id="sample" hidden>虚构演示</span></div>
+<div class="right"><div class="eyebrow" id="source"></div><div class="small" id="updated"></div></div></div>
+<div class="note" id="status" role="status"><strong id="health"></strong><span id="why"></span><div id="warnings"></div></div>
+<section class="overview">
+<article class="primarybox"><h2>今天有哪些变化</h2><p id="summary"></p><div class="metrics">
+<div><span class="small">新增记录</span><b id="fresh"></b></div><div><span class="small">版本更新</span><b id="changes"></b></div><div><span class="small">累计记录</span><b id="total"></b></div>
+</div></article>
+<article class="breakdown"><div class="bar"><h2>今日主题</h2><span class="small">按最新版本统计</span></div><div id="bars"></div></article>
+</section>
+<section class="focus" id="focus" aria-label="原文速览" hidden></section>
+<section class="section">
+<div class="bar"><h2>收录明细<span id="found"></span></h2>
+<div class="filter"><select aria-label="筛选主题" id="topic"><option value="">全部主题</option></select><input type="search" id="q" placeholder="搜索人物、原文、互动或来源" aria-label="搜索"></div></div>
+<div class="switch"><button data-scope="today">今日收录</button><button data-scope="revision">有更新</button><button data-scope="all">全部记录</button><button data-scope="media">图片与视频</button></div>
+<div id="list"><div class="grid cols"><span>来源 / 显示名</span><span>主题候选</span><span>内容摘录</span><span>版本 / 入库时间</span><span></span></div><div id="items"></div></div>
+<div class="empty" id="none" hidden></div>
+<div class="row pager" id="pages"><button class="button" id="prev">上一页</button><span id="page"></span><button class="button" id="next">下一页</button></div>
+</section>
+<footer><details><summary id="scope">数据范围与计算方法</summary><p id="basis"></p><p id="limits"></p><p id="freshness"></p></details></footer>
+</main>
+<dialog id="detail"><div class="bar"><h2 id="record"></h2><button class="button" id="close">关闭</button></div><div id="data"></div></dialog>
+<noscript>请在浏览器中打开本地简报，或直接查看同目录的资料明细.xlsx。</noscript>
+<script type="application/json" id="payload">__BRIEF_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('payload').textContent);
+const set=(id,str)=>{$(id).textContent=str};
+const tag=(parent,kind,txt,cl)=>{const a=document.createElement(kind);if(txt!=null)a.textContent=txt;if(cl)a.className=cl;parent.append(a);return a};
+const today=r=>r.stamp.slice(0,10)===d.day;
+const dt=s=>s?s.slice(0,16).replace('T',' '):'暂无';
+const count=n=>Number(n).toLocaleString('zh-CN');
+const demo=d.kind==='虚构样本';
+$('sample').hidden=!demo;
+set('source',d.kind+'　/　'+d.mode);
+set('date',d.day.replace(/-/g,'.'));
+set('updated','核对时间 '+dt(d.stamp)+'　·　最近收录 '+dt(d.last));
+$('reload').onclick=()=>location.reload();
+$('excel').hidden=!d.book;
+if(['资料明细.xlsx','资料明细-更新版.xlsx'].includes(d.book))$('excel').href=d.book;
+if(!d.excel_ok)tag($('warnings'),'p',d.book?'原工作簿正被占用，本页已指向更新版。':'工作簿未能生成，请检查磁盘和权限。');
+if(d.issues.length){
+  const notes=tag($('warnings'),'details');tag(notes,'summary','查看处理记录');
+  for(const pair of d.issues)tag(notes,'p',pair.join(' · '));
+}
+function status(){
+  const late=!demo && Date.now()-Date.parse(d.stamp)>Math.max(180000,d.interval*2400);
+  $('status').classList.toggle('warn',late||d.blocked||!d.excel_ok);
+  set('health',late?'报告可能已过期':d.headline);
+  set('why',(late?'上次核对后尚未重新载入，请刷新页面并确认工作台仍在运行。':'')+d.desc);
+}
+status();setInterval(status,30000);
+if(!demo){
+  const check=Math.max(30000,Math.min(300000,d.interval*1000+2000));
+  setInterval(()=>{
+    if(!document.hidden&&!$('detail').open&&!$('q').value&&!$('topic').value&&scope===(d.touched?'today':'all')&&!index&&window.scrollY<30&&!document.querySelector('details[open]')&&Date.now()-Date.parse(d.stamp)<Math.max(300000,d.interval*3000))location.reload();
+  },check);
+}
+set('fresh',count(d.fresh));set('changes',count(d.updates));set('total',count(d.total));
+const topics=d.categories.filter(t=>t[0]!=='其他').slice(0,2).map(t=>t[0]+' '+t[1]+' 条');
+for(const item of d.focus){
+  const r=d.records.find(x=>x.id===item.id);
+  if(!r)continue;
+  $('focus').hidden=false;
+  const b=tag($('focus'),'button');
+  tag(b,'h3',item.label+'　·　'+item.person);
+  tag(b,'p',item.excerpt);
+  b.onclick=()=>openCard(r);
+}
+let message=d.touched?'今天收录或更新了 '+count(d.touched)+' 条记录。'+(topics.length?'其中'+topics.join('，')+'。':'可展开下方明细查看原文。'):'今天还没有收录新记录。';
+if(!d.touched && d.total)message+='下方展示已有资料。';
+if(!d.touched && !d.total)message=d.blocked?'暂时没有可汇总的资料，请先查看上方的来源状态。':'本次查询范围内还没有记录。';
+set('summary',message);
+for(const [topic,n] of d.categories.slice(0,5)){
+  const b=tag($('bars'),'button',null,'category');tag(b,'span',topic);b.title=topic+' · 点击筛选';
+  const rail=tag(b,'div',null,'rail');tag(rail,'i').style.width=100*n/d.categories[0][1]+'%';tag(b,'b',count(n));
+  b.onclick=()=>{$('topic').value=topic;$('q').value='';scope='today';refresh()};
+}
+if(!d.categories.length)tag($('bars'),'p','暂无今日主题','empty');
+for(const t of new Set([...d.categories.map(v=>v[0]),...d.records.map(r=>r.topic)]))tag($('topic'),'option',t).value=t;
+set('scope','范围与口径　·　'+d.count+' 份原件　·　'+d.quality+' 条文字或字段待核对');
+set('basis','按入库日期统计。每个表格行、文本段、图片区域或视频取样画面都可能形成一条记录，不能当成朋友圈动态条数。相同来源 ID 更新时保留版本，更新次数含当天新增后再次变更。');
+set('limits','当前 '+d.identified+' 条有来源 ID。未提供 ID 的跨文件内容未自动合并。主题是分类建议，文字以原件为准。跳过 '+d.ignored+' 个非支持文件或子目录。'+(d.total>d.limit?'网页仅展示前 '+d.limit+' 条，更多请查看 Excel。':'')+(d.requested?' 企微请求范围含 '+d.requested+'。':''));
+set('freshness','上次完整处理 '+dt(d.complete)+'。页面是生成时快照，点击“重新载入”查看已写入的新报告。');
+let scope=d.touched?'today':'all',index=0;
+const size=12;
+function openCard(r){
+  set('record','记录 #'+r.id+'　·　第 '+r.version+' 版');
+  const data=$('data');data.replaceChildren();
+  function part(k,v){if(!v)return;const s=tag(data,'section');tag(s,'h3',k);tag(s,'p',v);return s}
+  part('显示名与时间原文',[r.person,r.shown].filter(Boolean).join('　'));
+  part('主题候选',[r.topic,r.method,r.flags].filter(Boolean).join(' · '));
+  part(['图片','视频'].includes(r.type)?'识别文字 · 以原件为准':'来源正文',r.body||'没有可识别的正文');
+  part('互动',r.interaction);part('网址原文',r.url);
+  if(r.diff){part('相比上个版本',r.diff+'有变化');if(r.diff.includes('互动'))part('上次互动',r.previous_interaction||'无记录');if(r.diff.includes('正文'))part('上次正文',r.previous_body||'无记录')}
+  part('提取范围',r.note);
+  const ev=part('来源与定位',r.name+'　/　'+r.loc+'\n'+r.rel);
+  const valid=v=>/^originals\/[a-f0-9]{64}\.(?:png|jpeg|jpg|bmp|webp|gif|mp4|mov|webm|m4v|avi|mkv|tif|tiff)$/.test(v);
+  if(valid(r.rel)){
+    const a=tag(ev,'a','查看媒体原件 ↗');a.href=r.rel;a.target='_blank';a.rel='noopener noreferrer';
+    if(r.type==='图片'){const im=tag(ev,'img');im.alt='来源画面';im.src=r.rel}
+  }
+  if(r.assets){let n=0;for(const path of r.assets.split('\n'))if(valid(path)){const a=tag(ev,'a','　附件 '+(++n)+' ↗');a.href=path;a.target='_blank';a.rel='noopener noreferrer'}}
+  $('detail').showModal();$('detail').scrollTop=0;
+}
+$('close').onclick=()=>$('detail').close();
+function refresh(reset=true){
+  if(reset)index=0;
+  const q=$('q').value.trim().toLowerCase(),topic=$('topic').value;
+  const rows=d.records.filter(r=>(scope==='all'||scope==='today'&&today(r)||scope==='revision'&&r.version>1||scope==='media'&&['图片','视频'].includes(r.type))&&
+    (!topic||r.topic===topic)&&(!q||[r.body,r.person,r.shown,r.interaction,r.topic,r.name,r.flags,r.url].join('\n').toLowerCase().includes(q)));
+  document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('selected',b.dataset.scope===scope);b.setAttribute('aria-pressed',b.dataset.scope===scope?'true':'false')});
+  set('found',count(rows.length)+' 条'+(d.total>d.limit?' · 网页已限量':''));
+  $('list').hidden=!rows.length;$('none').hidden=!!rows.length;
+  set('none',d.total?'没有符合当前条件的记录。':'资料到达后将在这里展示。');
+  $('items').replaceChildren();
+  for(const r of rows.slice(index*size,index*size+size)){
+    const el=tag($('items'),'button',null,'grid entry');el.onclick=()=>openCard(r);
+    const col=tag(el,'div');tag(col,'b',r.person||r.kind);tag(col,'small',r.shown||r.type+' · #'+r.id);
+    const box=tag(el,'div');tag(box,'span',r.topic,'tag'+(r.topic==='其他'?' other':''));
+    const body=tag(el,'div',r.excerpt||'没有可识别的正文','excerpt');
+    if(r.flags)tag(body,'small',r.flags,'change');
+    const at=tag(el,'div');
+    tag(at,'b',r.version>1?'第 '+r.version+' 版':'首次收录',r.version>1?'change':'');
+    tag(at,'small',dt(r.stamp).slice(5));
+    tag(el,'span','查看  →','more');
+  }
+  $('pages').hidden=rows.length<=size;$('prev').disabled=!index;$('next').disabled=(index+1)*size>=rows.length;
+  set('page',(index+1)+' / '+Math.ceil(rows.length/size));
+}
+document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;refresh()});
+$('q').oninput=()=>refresh();$('topic').onchange=()=>refresh();
+$('prev').onclick=()=>{index--;refresh(false)};$('next').onclick=()=>{index++;refresh(false)};refresh();
+</script>
+</body></html>
